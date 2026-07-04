@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>销售服务流程体系汇报</title>
+  <style>
+    :root {
+      --ink: #18202b;
+      --muted: #667085;
+      --line: #d9e0ea;
+      --bg: #f6f8fb;
+      --panel: #ffffff;
+      --navy: #1d3557;
+      --teal: #147d80;
+      --green: #4f7d2d;
+      --red: #b54738;
+      --amber: #b26a00;
+      --soft-blue: #eaf2ff;
+      --soft-teal: #e8f6f5;
+      --soft-green: #ecf6ea;
+      --soft-amber: #fff4df;
+      --shadow: 0 18px 45px rgba(29, 53, 87, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1d3557 0%, #147d80 100%);
+      color: #fff;
+      border-radius: 8px;
+      padding: 38px 42px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -70px -130px auto;
+      width: 340px;
+      height: 260px;
+      background: rgba(255, 255, 255, 0.12);
+      transform: rotate(-18deg);
+      border-radius: 8px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 14px;
+      letter-spacing: 0;
+      opacity: 0.82;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      position: relative;
+      max-width: 820px;
+      margin: 18px 0 0;
+      font-size: 18px;
+      opacity: 0.94;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 18px 0 0;
+    }
+
+    .metric {
+      position: relative;
+      z-index: 1;
+      min-height: 94px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 13px;
+    }
+
+    section {
+      margin-top: 28px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 25px;
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 580px;
+      font-size: 14px;
+      text-align: right;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 8px 28px rgba(16, 24, 40, 0.06);
+      overflow: hidden;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .principle {
+      background: #fff;
+      padding: 20px;
+      min-height: 170px;
+    }
+
+    .principle .num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      background: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .principle h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .principle p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .scenario-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      min-height: 260px;
+      box-shadow: 0 8px 28px rgba(16, 24, 40, 0.06);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .badge.blue {
+      color: var(--navy);
+      background: var(--soft-blue);
+    }
+
+    .badge.teal {
+      color: var(--teal);
+      background: var(--soft-teal);
+    }
+
+    .badge.green {
+      color: var(--green);
+      background: var(--soft-green);
+    }
+
+    .scenario-card h3 {
+      margin: 0 0 10px;
+      font-size: 21px;
+      line-height: 1.3;
+    }
+
+    .scenario-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .scenario-card ul {
+      margin: 16px 0 0;
+      padding-left: 18px;
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .scenario-card li + li {
+      margin-top: 6px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(120px, 1fr));
+      gap: 10px;
+      padding: 18px;
+      overflow-x: auto;
+    }
+
+    .step {
+      min-width: 122px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fff;
+      position: relative;
+    }
+
+    .step::after {
+      content: ">";
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .step:last-child::after {
+      display: none;
+    }
+
+    .step small {
+      display: block;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .step strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th {
+      background: #f0f4f8;
+      color: #243447;
+      text-align: left;
+      font-weight: 800;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td:first-child,
+    th:first-child {
+      width: 138px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .note {
+      padding: 18px 20px;
+      border-left: 5px solid var(--amber);
+      background: var(--soft-amber);
+      border-radius: 8px;
+      color: #4f3422;
+    }
+
+    .note strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .tool-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 0;
+      padding: 18px;
+      list-style: none;
+    }
+
+    .tool-list li {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      font-weight: 700;
+    }
+
+    .tool-list span {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .closing {
+      background: #172033;
+      color: #fff;
+      border-radius: 8px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .closing h2 {
+      color: #fff;
+    }
+
+    .closing p {
+      margin: 12px 0 0;
+      max-width: 920px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 17px;
+    }
+
+    .print-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin: 14px 0 0;
+    }
+
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--navy);
+      padding: 10px 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #eef4ff;
+    }
+
+    @media (max-width: 980px) {
+      .summary-grid,
+      .principles,
+      .scenario-grid,
+      .two-col,
+      .tool-list {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .section-title {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .section-title p {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page {
+        width: min(100% - 24px, 1180px);
+        padding-top: 12px;
+      }
+
+      .hero {
+        padding: 28px 22px;
+      }
+
+      .summary-grid,
+      .principles,
+      .scenario-grid,
+      .two-col,
+      .tool-list {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        min-width: 760px;
+      }
+
+      .panel.table-panel {
+        overflow-x: auto;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        width: 100%;
+        padding: 0;
+      }
+
+      .hero,
+      .panel,
+      .scenario-card,
+      .closing {
+        box-shadow: none;
+      }
+
+      button,
+      .print-bar {
+        display: none;
+      }
+
+      section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">销售服务体系搭建方案</p>
+      <h1>从“卖产品”升级为“客户经营”</h1>
+      <p>
+        围绕新签智能版、存量激活、未合作客户三个场景，建立销售牵头、交付协同、内容支持的标准服务流程，让客户用起来、看到价值，并持续产生续费、增购、AI 产品转化和转介绍机会。
+      </p>
+      <div class="summary-grid">
+        <div class="metric">
+          <strong>3 类场景</strong>
+          <span>新签、存量、未合作客户分别设计流程</span>
+        </div>
+        <div class="metric">
+          <strong>M3 / M6</strong>
+          <span>阶段复盘，提前判断续费与增购机会</span>
+        </div>
+        <div class="metric">
+          <strong>1-3 个月</strong>
+          <span>沉淀能让客户看到效果的关键 SOP</span>
+        </div>
+        <div class="metric">
+          <strong>6 个工具</strong>
+          <span>客户分层、交接、启动、日报、复盘、诊断</span>
+        </div>
+      </div>
+      <div class="print-bar">
+        <button onclick="window.print()">打印 / 导出 PDF</button>
+      </div>
+    </header>
+
+    <section>
+      <div class="section-title">
+        <h2>一、整体原则</h2>
+        <p>会议形成的核心共识：先通过服务创造价值，再通过价值产生商机。</p>
+      </div>
+      <div class="principles">
+        <article class="principle">
+          <div class="num">1</div>
+          <h3>从问题倒推服务</h3>
+          <p>不先问怎么卖，而是先看客户为什么用不起来：老板不盯、一线不配合、配置不到位、日报不发、短期看不到效果。</p>
+        </article>
+        <article class="principle">
+          <div class="num">2</div>
+          <h3>销售是经营负责人</h3>
+          <p>销售负责老板共识、客户意愿、执行推动、成果呈现和商机识别，不能只做签约动作。</p>
+        </article>
+        <article class="principle">
+          <div class="num">3</div>
+          <h3>客户必须分层服务</h3>
+          <p>优先服务高价值、快到期、有续费潜力、有增购空间、有转介绍可能的客户。</p>
+        </article>
+        <article class="principle">
+          <div class="num">4</div>
+          <h3>服务必须有输出</h3>
+          <p>服务要形成诊断报告、配置结果、日报周报、阶段复盘、成果展示和下一步方案。</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>二、三类客户场景</h2>
+        <p>不同客户状态，对应不同服务目标、服务深度和转化路径。</p>
+      </div>
+      <div class="scenario-grid">
+        <article class="scenario-card">
+          <span class="badge blue">场景 1</span>
+          <h3>新签智能版客户</h3>
+          <p>重点解决“买完以后能不能跑起来”。首轮交付必须让客户形成动作，并在 M3/M6 看到阶段价值。</p>
+          <ul>
+            <li>销售参与启动会，强化老板共识</li>
+            <li>交付完成标准配置和关键旅程</li>
+            <li>销售主盯日报、执行和客户意愿</li>
+            <li>M3/M6 复盘续费与增购机会</li>
+          </ul>
+        </article>
+        <article class="scenario-card">
+          <span class="badge teal">场景 2</span>
+          <h3>存量激活客户</h3>
+          <p>重点解决“已经买了但没用起来”。先诊断，再判断是否值得二次交付或重新激活。</p>
+          <ul>
+            <li>筛选高价值、快到期、有潜力客户</li>
+            <li>复盘当初购买目标和当前使用情况</li>
+            <li>判断是意愿问题、配置问题还是适配问题</li>
+            <li>输出续费、降级或转方案建议</li>
+          </ul>
+        </article>
+        <article class="scenario-card">
+          <span class="badge green">场景 3</span>
+          <h3>未合作智能版客户</h3>
+          <p>重点解决“如何先创造价值再形成商机”。不要一上来卖产品，先做经营诊断和价值输出。</p>
+          <ul>
+            <li>通过客户/渠道转介绍或现场邀约</li>
+            <li>盘点历史客户、沉睡客户和经营机会</li>
+            <li>分享成功经验、管理模板和案例</li>
+            <li>形成智能版、AI 产品或其他机会点</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>三、新签智能版客户服务流程</h2>
+        <p>目标：让新签客户在首轮交付后真正跑起来，并在 M3-M6 阶段看到过程价值和阶段成果。</p>
+      </div>
+      <div class="panel">
+        <div class="flow">
+          <div class="step"><small>01</small><strong>签约交接</strong></div>
+          <div class="step"><small>02</small><strong>客户启动会</strong></div>
+          <div class="step"><small>03</small><strong>信息采集</strong></div>
+          <div class="step"><small>04</small><strong>标准配置</strong></div>
+          <div class="step"><small>05</small><strong>执行推动</strong></div>
+          <div class="step"><small>06</small><strong>M3/M6 复盘</strong></div>
+          <div class="step"><small>07</small><strong>商机转化</strong></div>
+        </div>
+      </div>
+      <div class="panel table-panel" style="margin-top: 14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>阶段</th>
+              <th>核心动作</th>
+              <th>销售职责</th>
+              <th>交付职责</th>
+              <th>输出物</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>签约交接</td>
+              <td>内部先对齐客户真实情况。</td>
+              <td>说明客户为什么买、被什么价值打动、老板预期、核心问题。</td>
+              <td>接收客户背景和交付重点。</td>
+              <td>客户交接表</td>
+            </tr>
+            <tr>
+              <td>客户启动会</td>
+              <td>和老板达成“一把手工程”共识。</td>
+              <td>参与启动会，强化老板必须盯执行。</td>
+              <td>讲清服务流程、功能价值和交付计划。</td>
+              <td>启动会纪要</td>
+            </tr>
+            <tr>
+              <td>信息采集</td>
+              <td>采集客户经营与系统现状。</td>
+              <td>补充客户经营背景、关键人关系。</td>
+              <td>调研企微、AI、旅程、客户管理现状。</td>
+              <td>调研表</td>
+            </tr>
+            <tr>
+              <td>标准配置</td>
+              <td>配置核心功能和关键旅程。</td>
+              <td>确认配置是否贴合客户经营目标。</td>
+              <td>完成企微、AI、旅程、SOP 配置，并同步内部群。</td>
+              <td>配置截图/清单</td>
+            </tr>
+            <tr>
+              <td>执行推动</td>
+              <td>推动客户发日报、跑流程。</td>
+              <td>主盯老板和管理层意愿，解决不配合问题。</td>
+              <td>跟进系统使用、活跃情况和配置问题。</td>
+              <td>日报模板/执行记录</td>
+            </tr>
+            <tr>
+              <td>阶段复盘</td>
+              <td>M3/M6 做成果检核。</td>
+              <td>给客户呈现阶段价值，识别续费、增购、转介绍机会。</td>
+              <td>提供使用数据和复盘建议。</td>
+              <td>M3/M6 复盘报告</td>
+            </tr>
+            <tr>
+              <td>商机转化</td>
+              <td>推进续费、增购、AI 产品或转介绍。</td>
+              <td>判断续费意愿和增购机会，推进下一步方案。</td>
+              <td>提供产品与交付可行性支持。</td>
+              <td>下一步方案</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>四、存量激活客户服务流程</h2>
+        <p>目标：针对已购买但没用起来、快到期、续费风险高的客户，重新诊断、重新激活。</p>
+      </div>
+      <div class="panel">
+        <div class="flow">
+          <div class="step"><small>01</small><strong>客户筛选</strong></div>
+          <div class="step"><small>02</small><strong>使用诊断</strong></div>
+          <div class="step"><small>03</small><strong>初心回顾</strong></div>
+          <div class="step"><small>04</small><strong>激活判断</strong></div>
+          <div class="step"><small>05</small><strong>二次交付</strong></div>
+          <div class="step"><small>06</small><strong>跟踪陪跑</strong></div>
+          <div class="step"><small>07</small><strong>结果评估</strong></div>
+        </div>
+      </div>
+      <div class="panel table-panel" style="margin-top: 14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>阶段</th>
+              <th>核心动作</th>
+              <th>销售职责</th>
+              <th>交付职责</th>
+              <th>输出物</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>客户筛选</td>
+              <td>先做客户分层，确定是否值得投入服务。</td>
+              <td>筛选高价值、快到期、有潜力客户。</td>
+              <td>提供使用活跃和系统数据。</td>
+              <td>激活客户名单</td>
+            </tr>
+            <tr>
+              <td>使用诊断</td>
+              <td>复盘当前使用情况，找到卡点。</td>
+              <td>约老板，了解主观评价和真实问题。</td>
+              <td>提供功能使用、旅程、活跃数据。</td>
+              <td>使用诊断报告</td>
+            </tr>
+            <tr>
+              <td>初心回顾</td>
+              <td>回到当初为什么买智能版。</td>
+              <td>帮助客户回忆购买目标和价值预期。</td>
+              <td>补充产品实际使用情况。</td>
+              <td>目标共识记录</td>
+            </tr>
+            <tr>
+              <td>激活判断</td>
+              <td>判断是意愿问题、交付问题，还是产品适配问题。</td>
+              <td>判断老板是否还愿意推动。</td>
+              <td>判断是否需要二次交付或配置优化。</td>
+              <td>激活判断表</td>
+            </tr>
+            <tr>
+              <td>二次交付</td>
+              <td>重新配置或优化关键流程。</td>
+              <td>推动客户配合，明确执行人和管理检核动作。</td>
+              <td>重新配置关键功能/旅程。</td>
+              <td>二次交付方案</td>
+            </tr>
+            <tr>
+              <td>跟踪陪跑</td>
+              <td>盯执行和过程指标。</td>
+              <td>盯日报、周报、老板反馈。</td>
+              <td>跟进系统使用和问题修正。</td>
+              <td>跟踪记录</td>
+            </tr>
+            <tr>
+              <td>结果评估</td>
+              <td>判断续费、降级或转方案。</td>
+              <td>判断续费意愿、增购机会和转介绍机会。</td>
+              <td>判断产品适配度。</td>
+              <td>续费/转化方案</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>五、未合作智能版客户服务流程</h2>
+        <p>目标：先通过经营诊断和价值服务建立信任，再识别智能版、AI 产品或其他产品机会。</p>
+      </div>
+      <div class="panel">
+        <div class="flow">
+          <div class="step"><small>01</small><strong>客户分类</strong></div>
+          <div class="step"><small>02</small><strong>邀约客户</strong></div>
+          <div class="step"><small>03</small><strong>经营诊断</strong></div>
+          <div class="step"><small>04</small><strong>价值输出</strong></div>
+          <div class="step"><small>05</small><strong>机会识别</strong></div>
+          <div class="step"><small>06</small><strong>方案推进</strong></div>
+          <div class="step"><small>07</small><strong>商机转化</strong></div>
+        </div>
+      </div>
+      <div class="panel table-panel" style="margin-top: 14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>阶段</th>
+              <th>核心动作</th>
+              <th>销售职责</th>
+              <th>交付/内容支持</th>
+              <th>输出物</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>客户分类</td>
+              <td>判断是否值得做深度服务。</td>
+              <td>区分高价值/低价值客户，低价值客户不投入重服务。</td>
+              <td>提供客户判断标准。</td>
+              <td>客户分层表</td>
+            </tr>
+            <tr>
+              <td>邀约客户</td>
+              <td>通过转介绍、渠道、微信、现场邀约触达老板。</td>
+              <td>约老板沟通经营问题，而不是直接推产品。</td>
+              <td>提供邀约话术。</td>
+              <td>邀约记录</td>
+            </tr>
+            <tr>
+              <td>经营诊断</td>
+              <td>帮客户看增长机会。</td>
+              <td>盘点历史客户、转介绍、沉睡客户、初诊未成交等问题。</td>
+              <td>提供诊断模板。</td>
+              <td>门诊诊断表</td>
+            </tr>
+            <tr>
+              <td>价值输出</td>
+              <td>先帮客户解决经营或管理问题。</td>
+              <td>分享管理方法、日报模板、客户案例。</td>
+              <td>提供成功案例、话术模板、训练营内容。</td>
+              <td>服务建议书</td>
+            </tr>
+            <tr>
+              <td>机会识别</td>
+              <td>判断客户是否适合智能版、AI 或其他产品。</td>
+              <td>挖掘痛点、预算和决策意愿。</td>
+              <td>判断产品适配度。</td>
+              <td>机会点清单</td>
+            </tr>
+            <tr>
+              <td>方案推进</td>
+              <td>预约下一次方案会。</td>
+              <td>明确老板、核心执行人、下次上门时间。</td>
+              <td>提供方案支持。</td>
+              <td>解决方案草案</td>
+            </tr>
+            <tr>
+              <td>商机转化</td>
+              <td>转智能版、AI、工牌、企微或其他服务。</td>
+              <td>推进签约和转介绍。</td>
+              <td>配合方案落地。</td>
+              <td>商机跟进表</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>六、协同分工</h2>
+        <p>销售、交付、课程/内容团队围绕同一客户经营目标协同，避免各做各的。</p>
+      </div>
+      <div class="two-col">
+        <div class="panel table-panel">
+          <table>
+            <thead>
+              <tr>
+                <th>角色</th>
+                <th>核心职责</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>销售</td>
+                <td>客户经营负责人，负责老板共识、客户分层、意愿推动、日报执行、成果呈现、商机识别、续费和转介绍。</td>
+              </tr>
+              <tr>
+                <td>交付/实施</td>
+                <td>负责产品配置、企微/AI/旅程搭建、首轮交付、标准 SOP、配置质检和阶段复盘支持。</td>
+              </tr>
+              <tr>
+                <td>课程/内容</td>
+                <td>负责跟进话术、训练营、客户教育内容、成功案例和标准模板支持。</td>
+              </tr>
+              <tr>
+                <td>公司层面</td>
+                <td>明确服务是否算有效拜访，提供快速运维机制，完善交付标准和内部同步机制。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          <strong>会议中的关键提醒</strong>
+          销售服务不是简单售后，也不是只做客户成功。销售服务的业务目的，是让客户真正用起来并看到价值，进而产生续费、增购、AI 产品转化和转介绍机会。
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>七、需要沉淀的标准工具</h2>
+        <p>这 6 类工具可以作为后续落地抓手，帮助团队把流程跑标准。</p>
+      </div>
+      <div class="panel">
+        <ul class="tool-list">
+          <li>客户分层表<span>判断客户服务优先级和投入深度</span></li>
+          <li>签约交接表<span>沉淀购买动机、老板预期和客户问题</span></li>
+          <li>启动会模板<span>统一老板共识、一把手工程和执行要求</span></li>
+          <li>日报/周报模板<span>让客户过程动作可见、可检核</span></li>
+          <li>M3/M6 复盘报告<span>呈现阶段价值，判断续费和增购机会</span></li>
+          <li>存量激活诊断表<span>判断是否需要二次交付或转方案</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="closing">
+      <h2>最终汇报结论</h2>
+      <p>
+        销售服务体系要从单纯“卖产品”升级为“客户经营”。新签客户重点解决“买完能不能跑起来”；存量客户重点解决“能不能重新激活、能不能续费”；未合作客户重点解决“能不能先创造价值，再形成商机”。通过客户分层、销售交付协同、标准配置、过程检核和阶段复盘，最终把服务转化为续费、增购、AI 产品和转介绍机会。
+      </p>
+    </section>
+  </main>
+</body>
+</html>
