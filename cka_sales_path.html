@@ -1,0 +1,1400 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CKA AI销售路径</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #667085;
+      --line: #dde5ef;
+      --paper: #f5f7fb;
+      --panel: #ffffff;
+      --blue: #2563eb;
+      --teal: #0f766e;
+      --green: #16a34a;
+      --gold: #d97706;
+      --red: #dc2626;
+      --soft-blue: #eff6ff;
+      --soft-teal: #ecfdf5;
+      --soft-gold: #fffbeb;
+      --shadow: 0 18px 42px rgba(32, 45, 68, .07);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    button, input, select { font: inherit; }
+
+    .shell {
+      width: min(1240px, 100%);
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+      padding: 18px 28px;
+      background: rgba(255, 255, 255, .94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(23, 32, 38, .16);
+      flex: 0 0 auto;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 23px;
+      line-height: 1.18;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .icon-button,
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      min-height: 38px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: .18s ease;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    .chip.active {
+      border-color: var(--blue);
+      background: var(--soft-blue);
+      color: #1d4ed8;
+      box-shadow: inset 0 0 0 1px rgba(37, 99, 235, .12);
+    }
+
+    .icon-button {
+      width: 38px;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: block;
+    }
+
+    main {
+      padding: 28px 28px 44px;
+      display: grid;
+      gap: 26px;
+    }
+
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(300px, .68fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel,
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .panel {
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .panel-head h2,
+    .section-title h2 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.25;
+    }
+
+    .panel-head span,
+    .section-title p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .path {
+      padding: 20px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding: 20px;
+    }
+
+    .result-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfdff;
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+      min-height: 174px;
+    }
+
+    .result-card h3 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.25;
+    }
+
+    .result-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .result-card strong {
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .result-card .tag {
+      background: #eaf2ff;
+      color: #1d4ed8;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      position: relative;
+    }
+
+    .step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 6px 10px;
+      align-content: start;
+      min-height: 78px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfdff;
+      cursor: pointer;
+      text-align: left;
+      transition: .18s ease;
+    }
+
+    .step.active {
+      border-color: var(--blue);
+      background: var(--soft-blue);
+      transform: translateY(-2px);
+    }
+
+    .step b {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #475569;
+      color: #fff;
+      font-size: 12px;
+      grid-row: 1 / span 2;
+    }
+
+    .step.active b { background: var(--blue); }
+
+    .step span {
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.25;
+    }
+
+    .step small {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .detail {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    .mini {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      min-height: 142px;
+      background: #fff;
+    }
+
+    .mini h3,
+    .card h3,
+    .calc h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    .mini p,
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .quote {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--blue);
+      background: var(--soft-blue);
+      color: #1e3a8a;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .summary {
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .score {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfdff;
+    }
+
+    .dial {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: conic-gradient(var(--blue) 0 76%, #e6edf5 76% 100%);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .dial::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .dial span {
+      position: relative;
+      z-index: 1;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .score strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    .score p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 13px;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 8px;
+    }
+
+    .check {
+      display: grid;
+      grid-template-columns: 20px 1fr;
+      gap: 8px;
+      align-items: start;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .box {
+      width: 18px;
+      height: 18px;
+      border: 1.6px solid var(--blue);
+      border-radius: 4px;
+      margin-top: 1px;
+    }
+
+    .section-title {
+      margin-top: 6px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .product-layout {
+      display: grid;
+      grid-template-columns: minmax(300px, .72fr) minmax(0, 1.38fr);
+      gap: 18px;
+      align-items: stretch;
+      margin-top: 12px;
+    }
+
+    .robot-group {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .robot-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 2px 2px 0;
+    }
+
+    .robot-head h3 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    .robot-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .robot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      padding: 18px;
+      min-height: 238px;
+      box-shadow: none;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 12px;
+      border-top-width: 4px;
+    }
+
+    .badge-feature {
+      min-height: 100%;
+      background: linear-gradient(180deg, #ffffff, #f8fbff);
+      box-shadow: var(--shadow);
+    }
+
+    .badge-feature .product-icon {
+      width: 46px;
+      height: 46px;
+      background: #ecfdf5;
+    }
+
+    .badge-feature h3 {
+      font-size: 20px;
+    }
+
+    .robot-card {
+      min-height: 420px;
+    }
+
+    .scenario-stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .scene {
+      border: 1px solid #e5edf6;
+      border-radius: 8px;
+      background: #fbfdff;
+      padding: 12px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .scene b {
+      font-size: 13px;
+      line-height: 1.35;
+      color: #334155;
+    }
+
+    .scene p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .scene strong {
+      color: #0f766e;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .metric-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-content: start;
+    }
+
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      border-radius: 999px;
+      padding: 4px 10px;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    .card[data-product="appointment"] { border-top-color: var(--blue); }
+    .card[data-product="badge"] { border-top-color: var(--teal); }
+    .card[data-product="follow"] { border-top-color: var(--green); }
+    .card[data-product="recall"] { border-top-color: var(--gold); }
+
+    .card-top {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .product-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--soft-blue);
+      color: var(--blue);
+      flex: 0 0 auto;
+    }
+
+    .badge-icon { color: var(--teal); }
+    .follow-icon { color: var(--green); }
+    .recall-icon { color: var(--gold); }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      border-radius: 999px;
+      padding: 2px 9px;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 12px;
+      width: fit-content;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.62;
+      font-size: 14px;
+    }
+
+    .close-line {
+      padding: 11px 12px;
+      border-radius: 8px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      line-height: 1.5;
+      font-size: 13px;
+    }
+
+    .journey {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .journey-cell {
+      position: relative;
+      min-height: 174px;
+      padding: 16px;
+      border-right: 1px solid var(--line);
+      display: grid;
+      align-content: start;
+      gap: 10px;
+    }
+
+    .journey-cell:last-child { border-right: 0; }
+
+    .journey-cell::after {
+      content: "";
+      position: absolute;
+      right: -9px;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      background: #fff;
+      transform: translateY(-50%) rotate(45deg);
+      z-index: 3;
+    }
+
+    .journey-cell:last-child::after { display: none; }
+
+    .journey-cell h3 {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .journey-cell p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .journey-cell strong {
+      color: var(--ink);
+    }
+
+    .calc-wrap {
+      display: grid;
+      grid-template-columns: minmax(300px, .9fr) minmax(0, 1.1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .calc {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: var(--ink);
+      background: #fbfcfc;
+    }
+
+    .result {
+      border: 1px solid #c8ddd8;
+      background: #eef8f5;
+      border-radius: 8px;
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .result b {
+      font-size: 26px;
+      color: var(--teal);
+      line-height: 1.1;
+    }
+
+    .result p {
+      margin: 0;
+      color: #44605a;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      display: table;
+    }
+
+    .table th,
+    .table td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .table th {
+      color: #40505a;
+      background: #f1f5f6;
+      font-weight: 700;
+    }
+
+    .table tr:last-child td { border-bottom: 0; }
+
+    .footer-note {
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+      padding: 10px 0 0;
+    }
+
+    @media (max-width: 1180px) {
+      .workbench,
+      .calc-wrap { grid-template-columns: 1fr; }
+      .result-grid { grid-template-columns: repeat(2, 1fr); }
+      .product-layout { grid-template-columns: 1fr; }
+      .robot-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 900px) {
+      .robot-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        position: static;
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+
+      main { padding: 14px; }
+      .toolbar { justify-content: flex-start; }
+      .timeline,
+      .detail,
+      .result-grid,
+      .product-layout,
+      .robot-grid,
+      .journey { grid-template-columns: 1fr; }
+
+      .journey-cell {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .journey-cell:last-child { border-bottom: 0; }
+      .journey-cell::after { display: none; }
+      .brand h1 { font-size: 19px; }
+      .panel-head { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .topbar { position: static; }
+      .toolbar,
+      .icon-button { display: none; }
+      .panel,
+      .card,
+      .calc { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark">CKA</div>
+        <div>
+          <h1>AI产品销售路径</h1>
+          <p>客户不为AI付费，客户为多成交、少流失、省人工、好管理付费。</p>
+        </div>
+      </div>
+      <div class="toolbar" aria-label="产品筛选">
+        <button class="chip active" data-filter="all">全路径</button>
+        <button class="chip" data-filter="badge">智能工牌</button>
+        <button class="chip" data-filter="robots">三个机器人</button>
+        <button class="icon-button" title="打印或另存为PDF" onclick="window.print()" aria-label="打印">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>先卖业务结果，再讲AI能力</h2>
+            <span>销售要把“AI能做什么”翻译成“客户能拿到什么经营结果”。</span>
+          </div>
+        </div>
+        <div class="result-grid">
+          <div class="result-card">
+            <span class="tag">结果一</span>
+            <h3>多成交</h3>
+            <p>患者来了以后，接诊策略、沟通过程、未成交原因和追回动作都能被管理。</p>
+            <strong>客户买单点：初诊成交率提升，未成交患者有明确追回机会。</strong>
+          </div>
+          <div class="result-card">
+            <span class="tag">结果二</span>
+            <h3>少流失</h3>
+            <p>预约、治疗后随访、未成交回访这些容易断掉的环节被自动补上。</p>
+            <strong>客户买单点：失约减少、异常更早发现、沉睡患者重新被激活。</strong>
+          </div>
+          <div class="result-card">
+            <span class="tag">结果三</span>
+            <h3>省人工</h3>
+            <p>确认、提醒、随访、回访总结、咨询记录这些重复工作由AI先做。</p>
+            <strong>客户买单点：员工少做低价值重复劳动，把时间用在成交和重点服务上。</strong>
+          </div>
+          <div class="result-card">
+            <span class="tag">结果四</span>
+            <h3>好管理</h3>
+            <p>老板和主管不只看业绩结果，还能看到过程、问题、责任人和下一步。</p>
+            <strong>客户买单点：经营动作可追踪，复盘和培训有依据。</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="workbench">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>一场客户拜访的9步打法</h2>
+              <span>每一步都要产出一个推进结果，避免“讲完产品就等客户考虑”。</span>
+            </div>
+            <span id="stepCounter">1 / 9</span>
+          </div>
+          <div class="path">
+            <div class="timeline" id="timeline"></div>
+            <div class="detail" id="stepDetail"></div>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>拜访后必须带走</h2>
+              <span>客户没说清楚，就不要急着推Demo或报价。</span>
+            </div>
+          </div>
+          <div class="summary">
+            <div class="score">
+              <div class="dial"><span>76</span></div>
+              <div>
+                <strong>合格拜访标准</strong>
+                <p>能回答1到2个核心痛点、客户想买的业务结果、衡量指标、决策人、最大异议和具体下一步。</p>
+              </div>
+            </div>
+            <div class="checklist">
+              <div class="check"><span class="box"></span><span>客户最痛的问题是什么，只写1到2个。</span></div>
+              <div class="check"><span class="box"></span><span>客户愿意为哪个结果付费：多成交、少流失、省人工，还是好管理。</span></div>
+              <div class="check"><span class="box"></span><span>这个结果怎么衡量，有没有当前数字和目标数字。</span></div>
+              <div class="check"><span class="box"></span><span>谁最着急解决，谁能决定购买。</span></div>
+              <div class="check"><span class="box"></span><span>应该先卖哪个产品，它对应哪个业务结果。</span></div>
+              <div class="check"><span class="box"></span><span>下一步有具体时间、具体人、具体动作。</span></div>
+            </div>
+            <div class="quote">纪律：客户没说问题，不讲产品；问题没问深，不做Demo；价值没确认，不急报价；异议没问清，不急降价。</div>
+          </div>
+        </aside>
+      </section>
+
+      <section>
+        <div class="section-title">
+          <h2>客户场景到业务结果</h2>
+          <p>每个产品都按“使用场景 → AI动作 → 业务结果 → 衡量指标”来讲，客户才知道为什么值得付费。</p>
+        </div>
+        <div class="product-layout" id="productGrid">
+          <article class="card badge-feature" data-product="badge">
+            <div class="card-top">
+              <div class="product-icon badge-icon">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M8 7a4 4 0 0 1 8 0v4a4 4 0 0 1-8 0z"/><path d="M12 15v6"/><path d="M8 21h8"/><path d="M4 11a8 8 0 0 0 16 0"/></svg>
+              </div>
+              <div>
+                <h3>智能工牌</h3>
+                <span class="tag">单独产品线：到店后成交与管理</span>
+              </div>
+            </div>
+            <p>卖点不是录音和AI分析，而是让门诊拿到“成交过程可管理、未成交可追回、员工能力可提升”的经营结果。</p>
+            <div class="scenario-stack">
+              <div class="scene">
+                <b>场景｜早会不知道今天该重点抓谁</b>
+                <p>AI提前看患者历史、项目意向和上次未成交原因，给出今日接诊策略。</p>
+                <strong>结果：重点患者被优先经营，成交动作不靠临场发挥。</strong>
+              </div>
+              <div class="scene">
+                <b>场景｜老板只知道没成交，不知道为什么没成交</b>
+                <p>接诊后自动生成记录，沉淀价格、方案、信任、促单等未成交原因。</p>
+                <strong>结果：每天形成可追回名单和下一步跟进动作。</strong>
+              </div>
+              <div class="scene">
+                <b>场景｜主管不知道员工到底差在哪</b>
+                <p>AI从真实沟通过程里识别需求挖掘、方案表达、异议处理、促单能力。</p>
+                <strong>结果：培训从“凭感觉”变成“按短板训练”。</strong>
+              </div>
+            </div>
+            <div class="metric-row">
+              <span class="metric">初诊成交率</span>
+              <span class="metric">未成交追回率</span>
+              <span class="metric">咨询记录完整率</span>
+              <span class="metric">员工培训命中率</span>
+            </div>
+            <div class="close-line">客户愿意付费的结果：多成交、知道为什么没成交、知道下一步追回谁、知道该训练哪个员工。</div>
+          </article>
+
+          <div class="robot-group" data-group="robots">
+            <div class="robot-head">
+              <div>
+                <h3>三个机器人</h3>
+                <p>预约、随访、回访放在同一个患者运营自动化产品组里，按流失环节选择切入。</p>
+              </div>
+              <span class="tag">机器人产品线</span>
+            </div>
+            <div class="robot-grid">
+              <article class="card robot-card" data-product="appointment">
+                <div class="card-top">
+                  <div class="product-icon">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><path d="M3 10h18"/><path d="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m9 16 2 2 4-5"/></svg>
+                  </div>
+                  <div>
+                    <h3>预约机器人</h3>
+                    <span class="tag">预约后到店</span>
+                  </div>
+                </div>
+                <p>适合预约量大、改约多、客服被重复确认电话占满的门诊。</p>
+                <div class="scenario-stack">
+                  <div class="scene">
+                    <b>客户场景</b>
+                    <p>患者约完后没人持续确认，到店前忘记、临时改约、电话没接，最后形成失约。</p>
+                  </div>
+                  <div class="scene">
+                    <b>AI动作</b>
+                    <p>自动确认、自动提醒、处理改约，把联系不上或高价值患者转给人工重点跟。</p>
+                  </div>
+                  <div class="scene">
+                    <b>业务结果</b>
+                    <strong>降低失约率，释放客服工时，让更多预约变成真实到店机会。</strong>
+                  </div>
+                </div>
+                <div class="metric-row">
+                  <span class="metric">到店率</span>
+                  <span class="metric">失约率</span>
+                  <span class="metric">客服工时</span>
+                  <span class="metric">未确认转人工率</span>
+                </div>
+              </article>
+
+              <article class="card robot-card" data-product="follow">
+                <div class="card-top">
+                  <div class="product-icon follow-icon">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M20 11.5a8.5 8.5 0 1 1-4.7-7.6"/><path d="m22 4-10 10-3-3"/></svg>
+                  </div>
+                  <div>
+                    <h3>随访机器人</h3>
+                    <span class="tag">治疗后服务</span>
+                  </div>
+                </div>
+                <p>适合种植、正畸、儿牙、洁牙等治疗后服务要求高，且需要不良事件上报和闭环质控的门诊。</p>
+                <div class="scenario-stack">
+                  <div class="scene">
+                    <b>客户场景</b>
+                    <p>治疗后随访靠员工记，忙起来就漏；患者回复“牙出血了、疼、不舒服”等不良事件，机构发现晚、记录散、复盘难。</p>
+                  </div>
+                  <div class="scene">
+                    <b>AI动作</b>
+                    <p>按项目自动建随访任务，收集患者回复；命中出血、疼痛、肿胀等异常关键词时，自动记录为不良事件并提醒员工介入。</p>
+                  </div>
+                  <div class="scene">
+                    <b>质控闭环</b>
+                    <p>不良事件进入上报、处理、复盘流程，管理者能看到责任人、处理进度、患者结果和同类问题趋势。</p>
+                  </div>
+                  <div class="scene">
+                    <b>业务结果</b>
+                    <strong>搭建闭环质控体系，提升患者满意度；患者满意后更愿意复诊和转介绍，最终给机构带来持续创收。</strong>
+                  </div>
+                </div>
+                <div class="metric-row">
+                  <span class="metric">随访执行率</span>
+                  <span class="metric">不良事件上报率</span>
+                  <span class="metric">异常闭环时效</span>
+                  <span class="metric">患者满意度</span>
+                  <span class="metric">复诊/转介绍</span>
+                </div>
+              </article>
+
+              <article class="card robot-card" data-product="recall">
+                <div class="card-top">
+                  <div class="product-icon recall-icon">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/><path d="M12 7v5l3 2"/></svg>
+                  </div>
+                  <div>
+                    <h3>回访机器人</h3>
+                    <span class="tag">存量再转化</span>
+                  </div>
+                </div>
+                <p>适合系统里有大量未成交、流失、沉睡患者，但员工不知道先跟谁、怎么跟的门诊。</p>
+                <div class="scenario-stack">
+                  <div class="scene">
+                    <b>客户场景</b>
+                    <p>老患者和未成交患者沉在系统里，主管派名单靠经验，员工回访话术也靠个人发挥。</p>
+                  </div>
+                  <div class="scene">
+                    <b>AI动作</b>
+                    <p>按项目、消费、意向、时间分层筛人，生成任务和话术，沟通后总结下一步。</p>
+                  </div>
+                  <div class="scene">
+                    <b>业务结果</b>
+                    <strong>把存量患者重新变成可运营资产，形成持续到店和成交机会。</strong>
+                  </div>
+                </div>
+                <div class="metric-row">
+                  <span class="metric">有效触达率</span>
+                  <span class="metric">回访到店率</span>
+                  <span class="metric">存量转化率</span>
+                  <span class="metric">新增业绩机会</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>从流失环节切入结果</h2>
+            <span>客户先买一个最急的结果，跑通以后再沿着患者链路增购。</span>
+          </div>
+        </div>
+        <div class="path">
+          <div class="journey">
+            <div class="journey-cell">
+              <span class="tag">01 预约</span>
+              <h3>预约以后到不了店</h3>
+              <p><strong>首推：</strong>预约机器人</p>
+              <p><strong>交付结果：</strong>降低失约率，把预约患者尽量变成到店患者，同时释放客服重复确认时间。</p>
+            </div>
+            <div class="journey-cell">
+              <span class="tag">02 到店</span>
+              <h3>来了以后成交不好</h3>
+              <p><strong>首推：</strong>智能工牌</p>
+              <p><strong>交付结果：</strong>提升初诊成交机会，让未成交原因和追回动作变得清楚。</p>
+            </div>
+            <div class="journey-cell">
+              <span class="tag">03 治疗后</span>
+              <h3>服务断档和不良事件漏管</h3>
+              <p><strong>首推：</strong>随访机器人</p>
+              <p><strong>交付结果：</strong>提高随访执行率，把患者反馈的不良事件记录、上报、处理、复盘，形成闭环质控，提升满意度并带动复诊转介绍。</p>
+            </div>
+            <div class="journey-cell">
+              <span class="tag">04 长期运营</span>
+              <h3>未成交和沉睡没人经营</h3>
+              <p><strong>首推：</strong>回访机器人</p>
+              <p><strong>交付结果：</strong>把存量患者重新变成可触达、可到店、可转化的业绩机会。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="calc-wrap">
+        <div class="calc">
+          <h3>结果ROI快速测算</h3>
+          <div class="field">
+            <label for="roiType">产品</label>
+            <select id="roiType">
+              <option value="badge">智能工牌：初诊成交提升</option>
+              <option value="appointment">预约机器人：减少失约</option>
+              <option value="recall">回访机器人：存量激活</option>
+              <option value="follow">随访机器人：质控闭环与满意度</option>
+            </select>
+          </div>
+          <div id="roiFields"></div>
+        </div>
+        <div class="calc">
+          <h3>结果价值与报价前话术</h3>
+          <div class="result">
+            <b id="roiNumber">--</b>
+            <p id="roiText">选择产品并填写数字后，先把客户想要的结果算清楚，再进入报价。</p>
+          </div>
+          <div class="quote" id="roiScript">王总，如果这个问题要解决，我们先不急着谈价格，先看它一年大概影响多少新增成交机会。</div>
+          <table class="table" style="margin-top:12px">
+            <thead>
+              <tr>
+                <th>异议</th>
+                <th>先问清楚</th>
+                <th>推进动作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>客户说贵</td>
+                <td>是没有预算，还是还没确定价值？</td>
+                <td>回到最痛问题，先做单品落地范围。</td>
+              </tr>
+              <tr>
+                <td>考虑考虑</td>
+                <td>主要卡在价格、效果、落地，还是内部决策？</td>
+                <td>约下一次会议，带上相关决策人。</td>
+              </tr>
+              <tr>
+                <td>跟老板商量</td>
+                <td>老板最可能卡在投入、问题、见效时间哪一点？</td>
+                <td>下次一起把三件事讲清楚。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Demo必须证明结果</h2>
+            <span>只演示客户最痛的场景，并用业务结果收口，不做功能大全。</span>
+          </div>
+        </div>
+        <div class="path">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>产品</th>
+                <th>客户场景</th>
+                <th>Demo证明</th>
+                <th>业务结果收口</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-product="badge">
+                <td>智能工牌</td>
+                <td>到店患者谈了很多，但老板不知道为什么成交、为什么没成交。</td>
+                <td>每日预盘 → 接诊记录 → 未成交分析 → 每日复盘 → 员工能力</td>
+                <td>让客户确认：成交率提升、未成交追回、员工训练，哪个结果最值钱。</td>
+              </tr>
+              <tr data-product="appointment">
+                <td>预约机器人</td>
+                <td>预约之后靠人工提醒，忙的时候漏确认，患者容易爽约。</td>
+                <td>产生预约 → 自动确认 → 患者确认/改约 → 到店前提醒 → 未确认转人工</td>
+                <td>让客户确认：少失约多少患者、释放多少客服时间、多产生多少到店机会。</td>
+              </tr>
+              <tr data-product="follow">
+                <td>随访机器人</td>
+                <td>治疗后患者回复牙出血、疼痛等不良事件，机构发现晚、记录散、质控复盘难。</td>
+                <td>保存病历 → 自动建任务 → 患者回复 → 不良事件记录上报 → 人工介入 → 闭环复盘</td>
+                <td>让客户确认：不良事件上报率、闭环处理时效、患者满意度、复诊和转介绍改善的价值。</td>
+              </tr>
+              <tr data-product="recall">
+                <td>回访机器人</td>
+                <td>系统里有大量未成交和沉睡患者，但没人持续分层运营。</td>
+                <td>患者分层 → 创建任务 → AI话术 → 员工沟通 → AI总结 → 下一步建议</td>
+                <td>让客户确认：能激活多少存量患者，带来多少到店和成交机会。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="footer-note">CKA AI产品销售作战路径 V1.0</div>
+    </main>
+  </div>
+
+  <script>
+    const steps = [
+      {
+        title: "建立信任",
+        brief: "先聊经营",
+        goal: "让客户愿意说真实经营问题，而不是把你当成来讲产品的人。",
+        ask: "王总，我今天先不急着介绍产品。我想先了解一下，您现在最想解决的是患者增长、成交、随访，还是老客运营？",
+        output: "客户愿意围绕经营问题展开，并给出优先关注方向。"
+      },
+      {
+        title: "SPIN问现状",
+        brief: "摸清基础盘",
+        goal: "问清患者量、人员、成交率、预约、随访、回访现状。",
+        ask: "现在谁负责？一天多少量？怎么执行？目前效果怎么样？",
+        output: "形成客户经营现状图，知道从哪个环节继续追问。"
+      },
+      {
+        title: "找到问题",
+        brief: "锁定1到2个",
+        goal: "不要把所有问题都讲成机会，先找客户最愿意付费解决的1到2个结果缺口。",
+        ask: "今年跟去年比，您觉得经营上最大的变化是什么？现在最头疼的是患者少了，还是患者来了没成交？",
+        output: "明确主痛点对应的业务结果，例如提高到店率、提升成交率、降低投诉风险、激活存量患者。"
+      },
+      {
+        title: "把问题问深",
+        brief: "连续追问",
+        goal: "让客户自己说出影响、损失和优先级。",
+        ask: "为什么一直没有解决？影响什么？如果继续这样，一年大概损失多少？",
+        output: "拿到影响数字或客户原话，后面才有ROI和报价基础。"
+      },
+      {
+        title: "匹配产品",
+        brief: "只讲最适合",
+        goal: "根据流失环节匹配一个首推产品，不要一上来卖四个。",
+        ask: "如果先解决一个问题，您希望先解决预约到店、到店成交、治疗后服务，还是存量激活？",
+        output: "确认首推产品、对应结果和衡量指标。"
+      },
+      {
+        title: "讲业务结果",
+        brief: "结果先于功能",
+        goal: "用客户场景、AI动作、业务结果、衡量指标讲清楚为什么值钱。",
+        ask: "我先不讲功能清单。我们就看这个场景里，AI接手哪段工作，最后能给您带来什么经营结果，以及怎么衡量。",
+        output: "客户确认自己想买的是哪个结果，而不是泛泛认可AI功能。"
+      },
+      {
+        title: "Demo证明",
+        brief: "只演最痛点",
+        goal: "围绕客户刚承认的结果缺口演示，不做功能大全。",
+        ask: "我们只看刚才您最关心的这个场景：现在怎么流失，AI怎么接住，最后这个结果怎么被看见。",
+        output: "客户说出最有价值的业务结果，以及这个结果为什么值得投入。"
+      },
+      {
+        title: "ROI与报价",
+        brief: "先算账",
+        goal: "先算收益和损失，再谈投入，不直接甩价格。",
+        ask: "如果这个结果能拿到，对今年经营有没有实际帮助？我们先按您自己的数据算一笔账。",
+        output: "客户理解投入对应的成交、人效、流失减少或风险降低价值。"
+      },
+      {
+        title: "推进下一步",
+        brief: "具体到人和时间",
+        goal: "每次沟通必须推进一步，不能停在考虑考虑。",
+        ask: "那我们下一步具体定什么？还需要谁参加？什么时候一起把落地方案定掉？",
+        output: "拿到下一次会议、决策人、预算确认、试点门店或合同流程。"
+      }
+    ];
+
+    const timeline = document.getElementById("timeline");
+    const detail = document.getElementById("stepDetail");
+    const counter = document.getElementById("stepCounter");
+
+    function renderSteps(activeIndex = 0) {
+      timeline.innerHTML = steps.map((step, index) => `
+        <button class="step ${index === activeIndex ? "active" : ""}" data-step="${index}">
+          <b>${index + 1}</b>
+          <span>${step.title}</span>
+          <small>${step.brief}</small>
+        </button>
+      `).join("");
+
+      const step = steps[activeIndex];
+      detail.innerHTML = `
+        <div class="mini">
+          <h3>这一阶段要达成</h3>
+          <p>${step.goal}</p>
+        </div>
+        <div class="mini">
+          <h3>现场可直接问</h3>
+          <p>${step.ask}</p>
+        </div>
+        <div class="mini">
+          <h3>必须拿到的结果</h3>
+          <p>${step.output}</p>
+        </div>
+      `;
+      counter.textContent = `${activeIndex + 1} / ${steps.length}`;
+    }
+
+    timeline.addEventListener("click", event => {
+      const button = event.target.closest(".step");
+      if (!button) return;
+      renderSteps(Number(button.dataset.step));
+    });
+
+    renderSteps();
+
+    document.querySelectorAll("[data-filter]").forEach(button => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        const robotProducts = ["appointment", "follow", "recall"];
+        const robotGroup = document.querySelector('[data-group="robots"]');
+        const badgeCard = document.querySelector('[data-product="badge"]');
+        document.querySelectorAll("[data-filter]").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        document.querySelectorAll("[data-product]").forEach(item => {
+          const product = item.dataset.product;
+          const visible = filter === "all" || product === filter || (filter === "robots" && robotProducts.includes(product));
+          item.style.display = visible ? "" : "none";
+        });
+        if (robotGroup) {
+          robotGroup.style.display = filter === "badge" ? "none" : "";
+          robotGroup.style.gridColumn = filter === "robots" ? "1 / -1" : "";
+        }
+        if (badgeCard) {
+          badgeCard.style.gridColumn = filter === "badge" ? "1 / -1" : "";
+        }
+      });
+    });
+
+    const roiType = document.getElementById("roiType");
+    const roiFields = document.getElementById("roiFields");
+    const roiNumber = document.getElementById("roiNumber");
+    const roiText = document.getElementById("roiText");
+    const roiScript = document.getElementById("roiScript");
+
+    const roiForms = {
+      badge: {
+        fields: [
+          ["初诊量/月", "visits", 300],
+          ["成交率提升", "rate", 1],
+          ["平均客单价", "price", 12000]
+        ],
+        calc: v => v.visits * (v.rate / 100) * v.price * 12,
+        unit: "元/年新增成交机会",
+        text: "按月初诊量、成交率提升和客单价估算。智能工牌报价前，先让客户看到成交率哪怕只提升1个点，一年也可能产生明显新增机会。",
+        script: "王总，如果一个月300个初诊，只提升1个点，就是多成交3个患者。按您的平均客单价算，一年是多少新增成交机会？"
+      },
+      appointment: {
+        fields: [
+          ["预约量/月", "appointments", 500],
+          ["减少失约人数/月", "saved", 20],
+          ["平均到店产值", "value", 1500]
+        ],
+        calc: v => v.saved * v.value * 12,
+        unit: "元/年挽回到店产值",
+        text: "按减少失约患者数和平均到店产值估算；还可以额外计算客服释放工时。",
+        script: "王总，预约机器人解决的不是帮您打几个电话，而是确认、改约、提醒这件事谁来稳定执行，以及失约少几个点带来的价值。"
+      },
+      recall: {
+        fields: [
+          ["可运营存量患者数", "patients", 5000],
+          ["有效触达率", "touch", 8],
+          ["到店率", "arrival", 12],
+          ["成交率", "deal", 20],
+          ["客单价", "price", 8000]
+        ],
+        calc: v => v.patients * (v.touch / 100) * (v.arrival / 100) * (v.deal / 100) * v.price,
+        unit: "元/轮存量激活机会",
+        text: "按存量患者、触达、到店、成交和客单价估算。重点让客户看到系统里的患者不是数据，是待经营资产。",
+        script: "王总，大部分门诊不是没有患者，而是系统里有很多患者没人知道今天该先跟谁、为什么跟、怎么说、什么时候再跟。"
+      },
+      follow: {
+        fields: [
+          ["随访任务/月", "tasks", 1200],
+          ["人工分钟/次", "minutes", 4],
+          ["人工小时成本", "cost", 45]
+        ],
+        calc: v => v.tasks * v.minutes / 60 * v.cost * 12,
+        unit: "元/年人工执行成本参考",
+        text: "随访机器人不只算人工成本，更要看不良事件上报率、闭环处理时效、患者满意度，以及满意度提升后带来的复诊和转介绍机会。",
+        script: "王总，患者回复牙出血、疼痛这些情况，如果只是员工零散处理，机构很难复盘。随访机器人能把不良事件记录、上报、处理和复盘串起来，搭建质控闭环。患者被及时服务，满意度提升，后面才更容易复诊和转介绍。"
+      }
+    };
+
+    function renderRoiFields() {
+      const form = roiForms[roiType.value];
+      roiFields.innerHTML = form.fields.map(([label, key, value]) => `
+        <div class="field">
+          <label for="${key}">${label}</label>
+          <input id="${key}" data-roi-key="${key}" inputmode="decimal" type="number" value="${value}">
+        </div>
+      `).join("");
+      document.querySelectorAll("[data-roi-key]").forEach(input => input.addEventListener("input", calculateRoi));
+      calculateRoi();
+    }
+
+    function calculateRoi() {
+      const form = roiForms[roiType.value];
+      const values = {};
+      document.querySelectorAll("[data-roi-key]").forEach(input => {
+        values[input.dataset.roiKey] = Number(input.value || 0);
+      });
+      const total = Math.round(form.calc(values));
+      roiNumber.textContent = `${total.toLocaleString("zh-CN")} ${form.unit}`;
+      roiText.textContent = form.text;
+      roiScript.textContent = form.script;
+    }
+
+    roiType.addEventListener("change", renderRoiFields);
+    renderRoiFields();
+  </script>
+</body>
+</html>
